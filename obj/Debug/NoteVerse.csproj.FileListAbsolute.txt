@@ -1,0 +1,6 @@
+C:\Users\111\.gemini\antigravity\scratch\NoteVerse\obj\Debug\NoteVerse.csproj.AssemblyReference.cache
+C:\Users\111\.gemini\antigravity\scratch\NoteVerse\obj\Debug\NoteVerse.csproj.CoreCompileInputs.cache
+C:\Users\111\.gemini\antigravity\scratch\NoteVerse\bin\NoteVerse.dll
+C:\Users\111\.gemini\antigravity\scratch\NoteVerse\bin\NoteVerse.pdb
+C:\Users\111\.gemini\antigravity\scratch\NoteVerse\obj\Debug\NoteVerse.dll
+C:\Users\111\.gemini\antigravity\scratch\NoteVerse\obj\Debug\NoteVerse.pdb
