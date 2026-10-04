@@ -81,7 +81,7 @@
                 </div>
 
                 <asp:Button ID="btnBuyNow" runat="server" Text="⚡ Buy Now" CssClass="btn btn-primary btn-full btn-lg" OnClick="btnBuyNow_Click" Style="margin-bottom: 0.75rem;" />
-                <asp:Button ID="btnPreviewPages" runat="server" Text="📖 Preview Free Pages" CssClass="btn btn-outline btn-full" OnClick="btnPreviewPages_Click" CauseValidation="false" />
+                <asp:Button ID="btnPreviewPages" runat="server" Text="📖 Preview Free Pages" CssClass="btn btn-outline btn-full" OnClick="btnPreviewPages_Click" CausesValidation="false" />
 
                 <!-- PDF Preview Panel (Modal viewer when requested) -->
                 <asp:Panel ID="pnlPreviewModal" runat="server" Visible="false" Style="margin-top: 1.5rem; padding: 1rem; background: #faf5ff; border: 1px solid #c084fc; border-radius: var(--radius-md);">

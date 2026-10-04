@@ -50,7 +50,7 @@ namespace NoteVerse
             if (e.CommandName == "ViewNote")
             {
                 int noteId = Convert.ToInt32(e.CommandArgument);
-                Response.Redirect($"~/NoteDetails.aspx?id={noteId}");
+                Response.Redirect("~/NoteDetails.aspx?id=" + noteId);
             }
         }
     }

@@ -7,6 +7,14 @@ using NoteVerse.Models;
 
 namespace NoteVerse.DAL
 {
+    public class NoteStatSummary
+    {
+        public int TotalNotes { get; set; }
+        public int ApprovedNotes { get; set; }
+        public int PendingNotes { get; set; }
+        public int RejectedNotes { get; set; }
+    }
+
     public class NoteRepository
     {
         public int AddNote(Note note)
@@ -102,22 +110,22 @@ namespace NoteVerse.DAL
                 }
             }
 
-            // Sorting
-            switch (sortBy?.ToLower())
+            string sort = sortBy != null ? sortBy.ToLower() : "popular";
+            if (sort == "price_asc")
             {
-                case "price_asc":
-                    query.Append(" ORDER BY n.FinalPrice ASC");
-                    break;
-                case "price_desc":
-                    query.Append(" ORDER BY n.FinalPrice DESC");
-                    break;
-                case "newest":
-                    query.Append(" ORDER BY n.UploadedAt DESC");
-                    break;
-                case "popular":
-                default:
-                    query.Append(" ORDER BY n.TotalSales DESC, n.Rating DESC");
-                    break;
+                query.Append(" ORDER BY n.FinalPrice ASC");
+            }
+            else if (sort == "price_desc")
+            {
+                query.Append(" ORDER BY n.FinalPrice DESC");
+            }
+            else if (sort == "newest")
+            {
+                query.Append(" ORDER BY n.UploadedAt DESC");
+            }
+            else
+            {
+                query.Append(" ORDER BY n.TotalSales DESC, n.Rating DESC");
             }
 
             using (SqlConnection conn = DbConnection.GetConnection())
@@ -255,8 +263,9 @@ namespace NoteVerse.DAL
             return list;
         }
 
-        public (int TotalNotes, int ApprovedNotes, int PendingNotes, int RejectedNotes) GetSellerStats(int sellerId)
+        public NoteStatSummary GetSellerStats(int sellerId)
         {
+            NoteStatSummary summary = new NoteStatSummary();
             string query = @"
                 SELECT 
                     COUNT(*) as Total,
@@ -275,20 +284,20 @@ namespace NoteVerse.DAL
                     {
                         if (reader.Read())
                         {
-                            int total = reader["Total"] != DBNull.Value ? Convert.ToInt32(reader["Total"]) : 0;
-                            int approved = reader["Approved"] != DBNull.Value ? Convert.ToInt32(reader["Approved"]) : 0;
-                            int pending = reader["Pending"] != DBNull.Value ? Convert.ToInt32(reader["Pending"]) : 0;
-                            int rejected = reader["Rejected"] != DBNull.Value ? Convert.ToInt32(reader["Rejected"]) : 0;
-                            return (total, approved, pending, rejected);
+                            summary.TotalNotes = reader["Total"] != DBNull.Value ? Convert.ToInt32(reader["Total"]) : 0;
+                            summary.ApprovedNotes = reader["Approved"] != DBNull.Value ? Convert.ToInt32(reader["Approved"]) : 0;
+                            summary.PendingNotes = reader["Pending"] != DBNull.Value ? Convert.ToInt32(reader["Pending"]) : 0;
+                            summary.RejectedNotes = reader["Rejected"] != DBNull.Value ? Convert.ToInt32(reader["Rejected"]) : 0;
                         }
                     }
                 }
             }
-            return (0, 0, 0, 0);
+            return summary;
         }
 
-        public (int TotalNotes, int ApprovedNotes, int PendingNotes, int RejectedNotes) GetAdminPlatformNoteStats()
+        public NoteStatSummary GetAdminPlatformNoteStats()
         {
+            NoteStatSummary summary = new NoteStatSummary();
             string query = @"
                 SELECT 
                     COUNT(*) as Total,
@@ -306,16 +315,15 @@ namespace NoteVerse.DAL
                     {
                         if (reader.Read())
                         {
-                            int total = reader["Total"] != DBNull.Value ? Convert.ToInt32(reader["Total"]) : 0;
-                            int approved = reader["Approved"] != DBNull.Value ? Convert.ToInt32(reader["Approved"]) : 0;
-                            int pending = reader["Pending"] != DBNull.Value ? Convert.ToInt32(reader["Pending"]) : 0;
-                            int rejected = reader["Rejected"] != DBNull.Value ? Convert.ToInt32(reader["Rejected"]) : 0;
-                            return (total, approved, pending, rejected);
+                            summary.TotalNotes = reader["Total"] != DBNull.Value ? Convert.ToInt32(reader["Total"]) : 0;
+                            summary.ApprovedNotes = reader["Approved"] != DBNull.Value ? Convert.ToInt32(reader["Approved"]) : 0;
+                            summary.PendingNotes = reader["Pending"] != DBNull.Value ? Convert.ToInt32(reader["Pending"]) : 0;
+                            summary.RejectedNotes = reader["Rejected"] != DBNull.Value ? Convert.ToInt32(reader["Rejected"]) : 0;
                         }
                     }
                 }
             }
-            return (0, 0, 0, 0);
+            return summary;
         }
 
         private Note MapNote(SqlDataReader reader)

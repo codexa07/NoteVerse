@@ -49,7 +49,7 @@ namespace NoteVerse
             bool success = _userRepository.ResetPassword(email, txtNewPassword.Text);
             if (success)
             {
-                _activityLogRepository.LogActivity("Password Reset", null, $"Password reset performed for email: {email}");
+                _activityLogRepository.LogActivity("Password Reset", null, "Password reset performed for email: " + email);
                 pnlStep2.Visible = false;
                 pnlSuccess.Visible = true;
                 litSuccess.Text = "Your password has been updated successfully! You can now log in with your new password.";

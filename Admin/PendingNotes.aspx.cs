@@ -24,7 +24,7 @@ namespace NoteVerse.Admin
 
         private void BindPendingNotes()
         {
-            var stats = _noteRepository.GetAdminPlatformNoteStats();
+            NoteStatSummary stats = _noteRepository.GetAdminPlatformNoteStats();
             litPendingPill.Text = stats.PendingNotes.ToString();
             litApprovedPill.Text = stats.ApprovedNotes.ToString();
             litRejectedPill.Text = stats.RejectedNotes.ToString();
@@ -68,15 +68,15 @@ namespace NoteVerse.Admin
                 }
                 if (finalPrice <= 0)
                 {
-                    finalPrice = 79.00m; // Default reasonable selling price if empty
+                    finalPrice = 79.00m;
                 }
 
                 bool success = _noteRepository.ApproveNote(noteId, finalPrice, comment);
                 if (success)
                 {
-                    _activityLogRepository.LogActivity("Note Approved", CurrentUser.UserID, $"Approved note #{noteId} with price set to ₹{finalPrice:0.00}");
+                    _activityLogRepository.LogActivity("Note Approved", CurrentUser.UserID, string.Format("Approved note #{0} with price set to ₹{1:0.00}", noteId, finalPrice));
                     pnlSuccess.Visible = true;
-                    litSuccess.Text = $"Note #{noteId} has been approved successfully with selling price ₹{finalPrice:0.00}!";
+                    litSuccess.Text = string.Format("Note #{0} has been approved successfully with selling price ₹{1:0.00}!", noteId, finalPrice);
                     pnlAlert.Visible = false;
                     BindPendingNotes();
                 }
@@ -91,9 +91,9 @@ namespace NoteVerse.Admin
                 bool success = _noteRepository.RejectNote(noteId, comment);
                 if (success)
                 {
-                    _activityLogRepository.LogActivity("Note Rejected", CurrentUser.UserID, $"Rejected note #{noteId}. Reason: {comment}");
+                    _activityLogRepository.LogActivity("Note Rejected", CurrentUser.UserID, string.Format("Rejected note #{0}. Reason: {1}", noteId, comment));
                     pnlSuccess.Visible = true;
-                    litSuccess.Text = $"Note #{noteId} has been rejected.";
+                    litSuccess.Text = string.Format("Note #{0} has been rejected.", noteId);
                     pnlAlert.Visible = false;
                     BindPendingNotes();
                 }

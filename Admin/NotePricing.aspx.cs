@@ -94,7 +94,7 @@ namespace NoteVerse.Admin
             bool success = _noteRepository.ApproveNote(noteId, finalPrice, comment);
             if (success)
             {
-                _activityLogRepository.LogActivity("Note Approved", CurrentUser.UserID, $"Approved note #{noteId} with price set to ₹{finalPrice:0.00}");
+                _activityLogRepository.LogActivity("Note Approved", CurrentUser.UserID, string.Format("Approved note #{0} with price set to ₹{1:0.00}", noteId, finalPrice));
                 Response.Redirect("PendingNotes.aspx");
             }
             else
@@ -115,7 +115,7 @@ namespace NoteVerse.Admin
             bool success = _noteRepository.RejectNote(noteId, comment);
             if (success)
             {
-                _activityLogRepository.LogActivity("Note Rejected", CurrentUser.UserID, $"Rejected note #{noteId}. Reason: {comment}");
+                _activityLogRepository.LogActivity("Note Rejected", CurrentUser.UserID, string.Format("Rejected note #{0}. Reason: {1}", noteId, comment));
                 Response.Redirect("PendingNotes.aspx");
             }
             else

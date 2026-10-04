@@ -7,6 +7,22 @@ using NoteVerse.Services;
 
 namespace NoteVerse.DAL
 {
+    public class SellerEarningsSummary
+    {
+        public decimal TotalEarnings { get; set; }
+        public int TotalSalesCount { get; set; }
+        public decimal ThisMonthEarnings { get; set; }
+        public decimal PendingPayouts { get; set; }
+    }
+
+    public class AdminFinancialSummary
+    {
+        public decimal TotalRevenue { get; set; }
+        public decimal PlatformEarnings { get; set; }
+        public decimal SellerPayouts { get; set; }
+        public int TotalOrdersCount { get; set; }
+    }
+
     public class OrderRepository
     {
         private readonly StandardCommissionCalculator _commissionCalculator = new StandardCommissionCalculator();
@@ -128,8 +144,9 @@ namespace NoteVerse.DAL
             return list;
         }
 
-        public (decimal TotalEarnings, int TotalSalesCount, decimal ThisMonthEarnings, decimal PendingPayouts) GetSellerEarningsSummary(int sellerId)
+        public SellerEarningsSummary GetSellerEarningsSummary(int sellerId)
         {
+            SellerEarningsSummary summary = new SellerEarningsSummary();
             string query = @"
                 SELECT 
                     ISNULL(SUM(p.SellerEarning), 0) as TotalEarnings,
@@ -149,16 +166,15 @@ namespace NoteVerse.DAL
                     {
                         if (reader.Read())
                         {
-                            decimal totalEarnings = Convert.ToDecimal(reader["TotalEarnings"]);
-                            int totalSalesCount = Convert.ToInt32(reader["TotalSalesCount"]);
-                            decimal thisMonth = Convert.ToDecimal(reader["ThisMonthEarnings"]);
-                            decimal pendingPayouts = 0.00m; // Completed payments are immediately credited in simulation
-                            return (totalEarnings, totalSalesCount, thisMonth, pendingPayouts);
+                            summary.TotalEarnings = Convert.ToDecimal(reader["TotalEarnings"]);
+                            summary.TotalSalesCount = Convert.ToInt32(reader["TotalSalesCount"]);
+                            summary.ThisMonthEarnings = Convert.ToDecimal(reader["ThisMonthEarnings"]);
+                            summary.PendingPayouts = 0.00m;
                         }
                     }
                 }
             }
-            return (0m, 0, 0m, 0m);
+            return summary;
         }
 
         public List<Order> GetAllOrdersAdmin(string statusFilter)
@@ -198,8 +214,9 @@ namespace NoteVerse.DAL
             return list;
         }
 
-        public (decimal TotalRevenue, decimal PlatformEarnings, decimal SellerPayouts, int TotalOrdersCount) GetAdminFinancialSummary()
+        public AdminFinancialSummary GetAdminFinancialSummary()
         {
+            AdminFinancialSummary summary = new AdminFinancialSummary();
             string query = @"
                 SELECT 
                     ISNULL(SUM(Amount), 0) as TotalRevenue,
@@ -217,16 +234,15 @@ namespace NoteVerse.DAL
                     {
                         if (reader.Read())
                         {
-                            decimal revenue = Convert.ToDecimal(reader["TotalRevenue"]);
-                            decimal earnings = Convert.ToDecimal(reader["PlatformEarnings"]);
-                            decimal payouts = Convert.ToDecimal(reader["SellerPayouts"]);
-                            int count = Convert.ToInt32(reader["TotalOrdersCount"]);
-                            return (revenue, earnings, payouts, count);
+                            summary.TotalRevenue = Convert.ToDecimal(reader["TotalRevenue"]);
+                            summary.PlatformEarnings = Convert.ToDecimal(reader["PlatformEarnings"]);
+                            summary.SellerPayouts = Convert.ToDecimal(reader["SellerPayouts"]);
+                            summary.TotalOrdersCount = Convert.ToInt32(reader["TotalOrdersCount"]);
                         }
                     }
                 }
             }
-            return (0m, 0m, 0m, 0);
+            return summary;
         }
 
         private Order MapOrder(SqlDataReader reader)

@@ -83,7 +83,7 @@ namespace NoteVerse
                 }
                 else
                 {
-                    Response.Redirect($"~/Checkout.aspx?noteId={noteId}");
+                    Response.Redirect("~/Checkout.aspx?noteId=" + noteId);
                 }
             }
         }

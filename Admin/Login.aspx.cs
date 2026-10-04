@@ -30,7 +30,7 @@ namespace NoteVerse.Admin
             if (user != null && user.CanAccessAdminPanel())
             {
                 CurrentUser = user;
-                _activityLogRepository.LogActivity("Admin Login", user.UserID, $"Admin logged in: {user.Email}");
+                _activityLogRepository.LogActivity("Admin Login", user.UserID, "Admin logged in: " + user.Email);
                 Response.Redirect("~/Admin/Dashboard.aspx");
             }
             else

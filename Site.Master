@@ -22,19 +22,20 @@
                     <li><a href="<%= ResolveUrl("~/Default.aspx") %>" class="nav-link">Home</a></li>
                     <li><a href="<%= ResolveUrl("~/Explore.aspx") %>" class="nav-link">Explore</a></li>
                     <li><a href="<%= ResolveUrl("~/UploadNote.aspx") %>" class="nav-link">Sell Notes</a></li>
-                    <% if (IsLoggedIn) { %>
+                    <asp:PlaceHolder ID="phUserNavMenu" runat="server" Visible="false">
                         <li><a href="<%= ResolveUrl("~/MyPurchases.aspx") %>" class="nav-link">My Purchases</a></li>
                         <li><a href="<%= ResolveUrl("~/SellerDashboard.aspx") %>" class="nav-link">Seller Dashboard</a></li>
-                    <% } %>
+                    </asp:PlaceHolder>
                 </ul>
                 <div class="nav-actions">
-                    <% if (!IsLoggedIn) { %>
+                    <asp:PlaceHolder ID="phGuestActions" runat="server">
                         <a href="<%= ResolveUrl("~/Login.aspx") %>" class="btn btn-outline">Login</a>
                         <a href="<%= ResolveUrl("~/Register.aspx") %>" class="btn btn-primary">Sign Up</a>
-                    <% } else { %>
-                        <span style="font-weight: 600; color: var(--gray-700);">Hello, <%: CurrentUserName %></span>
-                        <asp:LinkButton ID="btnLogout" runat="server" OnClick="btnLogout_Click" CssClass="btn btn-outline btn-sm">Logout</asp:LinkButton>
-                    <% } %>
+                    </asp:PlaceHolder>
+                    <asp:PlaceHolder ID="phUserActions" runat="server" Visible="false">
+                        <span style="font-weight: 600; color: var(--gray-700);">Hello, <asp:Literal ID="litUserName" runat="server"></asp:Literal></span>
+                        <asp:LinkButton ID="btnLogout" runat="server" OnClick="btnLogout_Click" CssClass="btn btn-outline btn-sm" CausesValidation="false">Logout</asp:LinkButton>
+                    </asp:PlaceHolder>
                 </div>
             </div>
         </header>

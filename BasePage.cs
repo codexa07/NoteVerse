@@ -36,15 +36,28 @@ namespace NoteVerse
             }
         }
 
-        public bool IsLoggedIn => CurrentUser != null;
+        public bool IsLoggedIn
+        {
+            get
+            {
+                return CurrentUser != null;
+            }
+        }
 
-        public bool IsAdmin => CurrentUser != null && CurrentUser.CanAccessAdminPanel();
+        public bool IsAdmin
+        {
+            get
+            {
+                return CurrentUser != null && CurrentUser.CanAccessAdminPanel();
+            }
+        }
 
         protected void RequireLogin()
         {
             if (!IsLoggedIn)
             {
-                Response.Redirect("~/Login.aspx?ReturnUrl=" + Server.UrlEncode(Request.RawUrl));
+                Response.Redirect("~/Login.aspx?ReturnUrl=" + Server.UrlEncode(Request.RawUrl), false);
+                Context.ApplicationInstance.CompleteRequest();
             }
         }
 
@@ -52,7 +65,8 @@ namespace NoteVerse
         {
             if (!IsAdmin)
             {
-                Response.Redirect("~/Admin/Login.aspx?ReturnUrl=" + Server.UrlEncode(Request.RawUrl));
+                Response.Redirect("~/Admin/Login.aspx?ReturnUrl=" + Server.UrlEncode(Request.RawUrl), false);
+                Context.ApplicationInstance.CompleteRequest();
             }
         }
     }

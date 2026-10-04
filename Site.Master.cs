@@ -18,7 +18,8 @@ namespace NoteVerse
         {
             get
             {
-                if (Session["User"] is BaseUser u)
+                BaseUser u = Session["User"] as BaseUser;
+                if (u != null)
                 {
                     return u.FullName;
                 }
@@ -28,6 +29,18 @@ namespace NoteVerse
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (!IsPostBack)
+            {
+                bool loggedIn = IsLoggedIn;
+                phUserNavMenu.Visible = loggedIn;
+                phUserActions.Visible = loggedIn;
+                phGuestActions.Visible = !loggedIn;
+
+                if (loggedIn)
+                {
+                    litUserName.Text = CurrentUserName;
+                }
+            }
         }
 
         protected void btnLogout_Click(object sender, EventArgs e)

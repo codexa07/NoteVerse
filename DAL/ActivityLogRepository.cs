@@ -26,13 +26,13 @@ namespace NoteVerse.DAL
             }
         }
 
-        public List<ActivityLog> GetRecentLogs(string actionFilter = null, int limit = 50)
+        public List<ActivityLog> GetRecentLogs(string actionFilter, int limit)
         {
             List<ActivityLog> list = new List<ActivityLog>();
-            string query = $@"
-                SELECT TOP ({limit}) a.*, u.FullName as UserName
+            string query = string.Format(@"
+                SELECT TOP ({0}) a.*, u.FullName as UserName
                 FROM ActivityLogs a
-                LEFT JOIN Users u ON a.UserID = u.UserID ";
+                LEFT JOIN Users u ON a.UserID = u.UserID ", limit);
 
             if (!string.IsNullOrWhiteSpace(actionFilter) && !actionFilter.Equals("All", StringComparison.OrdinalIgnoreCase))
             {

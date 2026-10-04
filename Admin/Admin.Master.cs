@@ -10,7 +10,8 @@ namespace NoteVerse.Admin
         {
             get
             {
-                if (Session["User"] is BaseUser u)
+                BaseUser u = Session["User"] as BaseUser;
+                if (u != null)
                 {
                     return u.FullName;
                 }
@@ -22,7 +23,8 @@ namespace NoteVerse.Admin
         {
             get
             {
-                if (Session["User"] is BaseUser u)
+                BaseUser u = Session["User"] as BaseUser;
+                if (u != null)
                 {
                     return u.Email;
                 }

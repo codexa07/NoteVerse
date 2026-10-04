@@ -43,7 +43,7 @@ namespace NoteVerse
             bool success = _userRepository.RegisterUser(newUser, txtPassword.Text);
             if (success)
             {
-                _activityLogRepository.LogActivity("User Registered", null, $"New student registered: {newUser.FullName} ({newUser.University})");
+                _activityLogRepository.LogActivity("User Registered", null, string.Format("New student registered: {0} ({1})", newUser.FullName, newUser.University));
                 Session["SuccessMessage"] = "Registration successful! You can now log in.";
                 Response.Redirect("~/Login.aspx");
             }

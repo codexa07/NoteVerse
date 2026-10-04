@@ -24,20 +24,5 @@ namespace NoteVerse.Models
         public int TotalReviews { get; set; }
         public int TotalSales { get; set; }
         public DateTime UploadedAt { get; set; }
-
-        public string GetStatusBadgeClass()
-        {
-            switch (Status?.ToLower())
-            {
-                case "approved":
-                    return "bg-success";
-                case "pending":
-                    return "bg-warning";
-                case "rejected":
-                    return "bg-danger";
-                default:
-                    return "bg-secondary";
-            }
-        }
     }
 }

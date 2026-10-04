@@ -51,18 +51,18 @@
     <Reference Include="System.Web.Services" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="App_Code\BasePage.cs" />
-    <Compile Include="App_Code\DAL\ActivityLogRepository.cs" />
-    <Compile Include="App_Code\DAL\DbConnection.cs" />
-    <Compile Include="App_Code\DAL\NoteRepository.cs" />
-    <Compile Include="App_Code\DAL\OrderRepository.cs" />
-    <Compile Include="App_Code\DAL\UserRepository.cs" />
-    <Compile Include="App_Code\Models\ActivityLog.cs" />
-    <Compile Include="App_Code\Models\Note.cs" />
-    <Compile Include="App_Code\Models\Order.cs" />
-    <Compile Include="App_Code\Models\User.cs" />
-    <Compile Include="App_Code\Services\CommissionCalculator.cs" />
-    <Compile Include="App_Code\Services\PasswordHasher.cs" />
+    <Compile Include="BasePage.cs" />
+    <Compile Include="DAL\ActivityLogRepository.cs" />
+    <Compile Include="DAL\DbConnection.cs" />
+    <Compile Include="DAL\NoteRepository.cs" />
+    <Compile Include="DAL\OrderRepository.cs" />
+    <Compile Include="DAL\UserRepository.cs" />
+    <Compile Include="Models\ActivityLog.cs" />
+    <Compile Include="Models\Note.cs" />
+    <Compile Include="Models\Order.cs" />
+    <Compile Include="Models\User.cs" />
+    <Compile Include="Services\CommissionCalculator.cs" />
+    <Compile Include="Services\PasswordHasher.cs" />
     <Compile Include="Admin\Admin.Master.cs">
       <DependentUpon>Admin.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>

@@ -62,7 +62,7 @@ namespace NoteVerse
 
             List<Note> list = _noteRepository.GetApprovedNotes(keyword, uni, crs, br, sem, subj, priceRange, sortBy);
 
-            litResultCount.Text = $"{list.Count} note{(list.Count == 1 ? "" : "s")} found";
+            litResultCount.Text = list.Count.ToString() + " note" + (list.Count == 1 ? "" : "s") + " found";
 
             if (list.Count > 0)
             {
