@@ -31,13 +31,13 @@
                 <div style="background: #f8fafc; padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid #e2e8f0;">
                     <div style="font-size: 0.8rem; font-weight: 700; color: var(--gray-500);">SELLER SUGGESTED PRICE</div>
                     <div style="font-size: 2rem; font-weight: 800; color: var(--gray-700); margin-top: 4px;">
-                        ₹<asp:Literal ID="litSuggestedPrice" runat="server"></asp:Literal>
+                        &#8377;<asp:Literal ID="litSuggestedPrice" runat="server"></asp:Literal>
                     </div>
                     <div style="font-size: 0.75rem; color: var(--gray-500);">Requested by seller</div>
                 </div>
 
                 <div style="background: #faf5ff; padding: 1.25rem; border-radius: var(--radius-md); border: 2px solid #c084fc;">
-                    <label class="form-label" style="font-size: 0.8rem; color: #7e22ce;">ADMIN FINAL PRICE (₹) *</label>
+                    <label class="form-label" style="font-size: 0.8rem; color: #7e22ce;">ADMIN FINAL PRICE (&#8377;) *</label>
                     <asp:TextBox ID="txtFinalPrice" runat="server" CssClass="form-control" TextMode="Number" AutoPostBack="true" OnTextChanged="txtFinalPrice_TextChanged" Style="font-size: 1.4rem; font-weight: 800; color: #7e22ce;"></asp:TextBox>
                     <div style="font-size: 0.75rem; color: var(--gray-500); margin-top: 4px;">This is what students pay</div>
                 </div>
@@ -49,17 +49,17 @@
 
                 <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem; font-size: 0.95rem;">
                     <span>Final Selling Price (Student Pays):</span>
-                    <strong>₹<asp:Literal ID="litBreakdownFinal" runat="server" Text="0.00"></asp:Literal></strong>
+                    <strong>&#8377;<asp:Literal ID="litBreakdownFinal" runat="server" Text="0.00"></asp:Literal></strong>
                 </div>
 
                 <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem; font-size: 0.95rem; color: #7e22ce;">
                     <span>NoteVerse Platform Commission (20%):</span>
-                    <strong>₹<asp:Literal ID="litBreakdownCommission" runat="server" Text="0.00"></asp:Literal></strong>
+                    <strong>&#8377;<asp:Literal ID="litBreakdownCommission" runat="server" Text="0.00"></asp:Literal></strong>
                 </div>
 
                 <div style="display: flex; justify-content: space-between; font-size: 0.95rem; color: var(--success);">
                     <span>Seller Earning (80%):</span>
-                    <strong>₹<asp:Literal ID="litBreakdownSeller" runat="server" Text="0.00"></asp:Literal></strong>
+                    <strong>&#8377;<asp:Literal ID="litBreakdownSeller" runat="server" Text="0.00"></asp:Literal></strong>
                 </div>
             </div>
 

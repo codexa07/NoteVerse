@@ -63,12 +63,12 @@
 
                 <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem; font-size: 0.9rem; color: var(--gray-700);">
                     <span>Note Price</span>
-                    <strong>₹<asp:Literal ID="litNotePrice" runat="server"></asp:Literal></strong>
+                    <strong>&#8377;<asp:Literal ID="litNotePrice" runat="server"></asp:Literal></strong>
                 </div>
 
                 <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem; font-size: 0.9rem; color: var(--gray-700);">
                     <span>Platform Fee</span>
-                    <strong style="color: var(--success);">₹0 (FREE)</strong>
+                    <strong style="color: var(--success);">&#8377;0 (FREE)</strong>
                 </div>
 
                 <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; font-size: 0.9rem; color: var(--gray-700);">
@@ -80,7 +80,7 @@
 
                 <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem; font-size: 1.3rem; font-weight: 800; color: var(--primary);">
                     <span>Total Amount</span>
-                    <span>₹<asp:Literal ID="litTotalPrice" runat="server"></asp:Literal></span>
+                    <span>&#8377;<asp:Literal ID="litTotalPrice" runat="server"></asp:Literal></span>
                 </div>
 
                 <asp:Button ID="btnPayNow" runat="server" Text="🔒 Pay & Unlock Note" CssClass="btn btn-primary btn-full btn-lg" OnClick="btnPayNow_Click" />

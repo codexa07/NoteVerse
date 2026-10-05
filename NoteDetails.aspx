@@ -75,7 +75,7 @@
             <div style="position: sticky; top: 100px; background: var(--white); padding: 2rem; border-radius: var(--radius-lg); border: 1px solid #e2e8f0; box-shadow: var(--shadow-md);">
                 <div style="margin-bottom: 1.5rem;">
                     <div style="font-size: 2.5rem; font-weight: 800; color: var(--primary);">
-                        ₹<asp:Literal ID="litPrice" runat="server"></asp:Literal>
+                        &#8377;<asp:Literal ID="litPrice" runat="server"></asp:Literal>
                     </div>
                     <div style="font-size: 0.85rem; color: var(--gray-500);">One-time purchase &bull; Instant online access</div>
                 </div>

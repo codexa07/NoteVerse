@@ -14,10 +14,15 @@ namespace NoteVerse
         protected void Page_Load(object sender, EventArgs e)
         {
             RequireLogin();
+            if (!IsLoggedIn)
+                return;
         }
 
         protected void btnSubmitNote_Click(object sender, EventArgs e)
         {
+            if (!IsLoggedIn)
+                return;
+
             if (!Page.IsValid)
                 return;
 
@@ -78,7 +83,7 @@ namespace NoteVerse
                 int newNoteId = _noteRepository.AddNote(note);
                 if (newNoteId > 0)
                 {
-                    _activityLogRepository.LogActivity("Note Submitted", CurrentUser.UserID, $"Submitted '{note.Title}' for admin review");
+                    _activityLogRepository.LogActivity("Note Submitted", CurrentUser.UserID, string.Format("Submitted '{0}' for admin review", note.Title));
                     Session["SellerSuccess"] = "Your note has been submitted successfully! It is now pending admin review.";
                     Response.Redirect("~/SellerDashboard.aspx");
                 }

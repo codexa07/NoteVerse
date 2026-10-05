@@ -26,7 +26,7 @@
         </div>
         <div class="kpi-card" style="border-top: 4px solid #7e22ce;">
             <div class="kpi-title">PLATFORM EARNINGS (20%)</div>
-            <div class="kpi-value" style="color: #7e22ce;">₹<asp:Literal ID="litPlatformEarnings" runat="server" Text="0.00"></asp:Literal></div>
+            <div class="kpi-value" style="color: #7e22ce;">&#8377;<asp:Literal ID="litPlatformEarnings" runat="server" Text="0.00"></asp:Literal></div>
         </div>
     </div>
 
@@ -58,15 +58,15 @@
                 <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; text-align: center;">
                     <div style="background: #f8fafc; padding: 1rem; border-radius: var(--radius-md); border: 1px solid #e2e8f0;">
                         <div style="font-size: 0.8rem; font-weight: 700; color: var(--gray-500);">Gross Sales</div>
-                        <div style="font-size: 1.3rem; font-weight: 800; color: var(--dark);">₹<asp:Literal ID="litGrossRevenue" runat="server" Text="0.00"></asp:Literal></div>
+                        <div style="font-size: 1.3rem; font-weight: 800; color: var(--dark);">&#8377;<asp:Literal ID="litGrossRevenue" runat="server" Text="0.00"></asp:Literal></div>
                     </div>
                     <div style="background: #f5f3ff; padding: 1rem; border-radius: var(--radius-md); border: 1px solid #c084fc;">
                         <div style="font-size: 0.8rem; font-weight: 700; color: #7e22ce;">Admin Commission (20%)</div>
-                        <div style="font-size: 1.3rem; font-weight: 800; color: #7e22ce;">₹<asp:Literal ID="litCommissionSummary" runat="server" Text="0.00"></asp:Literal></div>
+                        <div style="font-size: 1.3rem; font-weight: 800; color: #7e22ce;">&#8377;<asp:Literal ID="litCommissionSummary" runat="server" Text="0.00"></asp:Literal></div>
                     </div>
                     <div style="background: #f8fafc; padding: 1rem; border-radius: var(--radius-md); border: 1px solid #e2e8f0;">
                         <div style="font-size: 0.8rem; font-weight: 700; color: var(--gray-500);">Seller Payouts (80%)</div>
-                        <div style="font-size: 1.3rem; font-weight: 800; color: var(--success);">₹<asp:Literal ID="litPayoutsSummary" runat="server" Text="0.00"></asp:Literal></div>
+                        <div style="font-size: 1.3rem; font-weight: 800; color: var(--success);">&#8377;<asp:Literal ID="litPayoutsSummary" runat="server" Text="0.00"></asp:Literal></div>
                     </div>
                 </div>
             </div>

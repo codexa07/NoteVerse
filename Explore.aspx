@@ -90,9 +90,9 @@
                     <label class="form-label" style="font-size: 0.8rem;">PRICE RANGE</label>
                     <asp:RadioButtonList ID="rblPriceRange" runat="server" AutoPostBack="true" OnSelectedIndexChanged="btnFilter_Click" Style="font-size: 0.85rem; color: var(--gray-700);">
                         <asp:ListItem Value="All" Selected="True">All Prices</asp:ListItem>
-                        <asp:ListItem Value="Under50">Under ₹50</asp:ListItem>
-                        <asp:ListItem Value="50To100">₹50 – ₹100</asp:ListItem>
-                        <asp:ListItem Value="Above100">₹100+</asp:ListItem>
+                        <asp:ListItem Value="Under50">Under &#8377;50</asp:ListItem>
+                        <asp:ListItem Value="50To100">&#8377;50 – &#8377;100</asp:ListItem>
+                        <asp:ListItem Value="Above100">&#8377;100+</asp:ListItem>
                     </asp:RadioButtonList>
                 </div>
             </aside>
@@ -137,7 +137,7 @@
                                             <span style="font-size:0.75rem; color:var(--gray-500);">(<%# Eval("TotalReviews") %>)</span>
                                         </div>
                                         <div style="display:flex; align-items:center; gap:8px;">
-                                            <span class="price-tag">₹<%# Convert.ToDecimal(Eval("FinalPrice")).ToString("0") %></span>
+                                            <span class="price-tag">&#8377;<%# Convert.ToDecimal(Eval("FinalPrice")).ToString("0") %></span>
                                             <a href='<%# "NoteDetails.aspx?id=" + Eval("NoteID") %>' class="btn btn-primary btn-sm">View Note</a>
                                         </div>
                                     </div>

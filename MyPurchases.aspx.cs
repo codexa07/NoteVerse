@@ -14,6 +14,8 @@ namespace NoteVerse
         protected void Page_Load(object sender, EventArgs e)
         {
             RequireLogin();
+            if (!IsLoggedIn)
+                return;
 
             if (!IsPostBack)
             {
@@ -30,6 +32,9 @@ namespace NoteVerse
 
         private void BindPurchases()
         {
+            if (CurrentUser == null)
+                return;
+
             List<Order> list = _orderRepository.GetPurchasesByBuyer(CurrentUser.UserID);
             if (list.Count > 0)
             {

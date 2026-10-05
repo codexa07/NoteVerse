@@ -14,6 +14,8 @@ namespace NoteVerse
         protected void Page_Load(object sender, EventArgs e)
         {
             RequireLogin();
+            if (!IsLoggedIn)
+                return;
 
             if (!IsPostBack)
             {
@@ -84,7 +86,7 @@ namespace NoteVerse
                 bool success = _orderRepository.CreateOrder(CurrentUser.UserID, noteId, amount, paymentMethod, out orderNumber);
                 if (success)
                 {
-                    _activityLogRepository.LogActivity("Payment Received", CurrentUser.UserID, $"Purchased note #{noteId} for ₹{amount:0.00} via {paymentMethod} (Order #{orderNumber})");
+                    _activityLogRepository.LogActivity("Payment Received", CurrentUser.UserID, string.Format("Purchased note #{0} for Rs. {1:0.00} via {2} (Order #{3})", noteId, amount, paymentMethod, orderNumber));
 
                     Session["PurchaseSuccess"] = "Payment successful! Your purchased note is now unlocked and available in your library.";
                     Response.Redirect("~/MyPurchases.aspx");

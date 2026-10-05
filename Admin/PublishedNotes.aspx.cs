@@ -14,6 +14,8 @@ namespace NoteVerse.Admin
         protected void Page_Load(object sender, EventArgs e)
         {
             RequireAdmin();
+            if (!IsAdmin)
+                return;
 
             if (!IsPostBack)
             {

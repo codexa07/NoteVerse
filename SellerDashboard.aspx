@@ -41,7 +41,7 @@
             <div>
                 <span style="font-size: 0.9rem; opacity: 0.9; font-weight: 600;">Total Earnings (80% share of sales)</span>
                 <div style="font-size: 2.5rem; font-weight: 800; margin-top: 4px;">
-                    ₹<asp:Literal ID="litTotalEarnings" runat="server" Text="0.00"></asp:Literal>
+                    &#8377;<asp:Literal ID="litTotalEarnings" runat="server" Text="0.00"></asp:Literal>
                 </div>
             </div>
             <a href="MyEarnings.aspx" class="btn btn-accent btn-lg">View Details &rarr;</a>
@@ -74,7 +74,7 @@
                         </asp:TemplateField>
                         <asp:TemplateField HeaderText="PRICE">
                             <ItemTemplate>
-                                <%# Convert.ToDecimal(Eval("FinalPrice")) > 0 ? "₹" + Convert.ToDecimal(Eval("FinalPrice")).ToString("0") : "₹" + Convert.ToDecimal(Eval("SuggestedPrice")).ToString("0") + " (Suggested)" %>
+                                <%# Convert.ToDecimal(Eval("FinalPrice")) > 0 ? "&#8377;" + Convert.ToDecimal(Eval("FinalPrice")).ToString("0") : "&#8377;" + Convert.ToDecimal(Eval("SuggestedPrice")).ToString("0") + " (Suggested)" %>
                             </ItemTemplate>
                         </asp:TemplateField>
                         <asp:TemplateField HeaderText="SALES">
@@ -84,7 +84,7 @@
                         </asp:TemplateField>
                         <asp:TemplateField HeaderText="EARNINGS (80%)">
                             <ItemTemplate>
-                                <strong>₹<%# (Convert.ToDecimal(Eval("FinalPrice")) * Convert.ToInt32(Eval("TotalSales")) * 0.80m).ToString("0.00") %></strong>
+                                <strong>&#8377;<%# (Convert.ToDecimal(Eval("FinalPrice")) * Convert.ToInt32(Eval("TotalSales")) * 0.80m).ToString("0.00") %></strong>
                             </ItemTemplate>
                         </asp:TemplateField>
                     </Columns>

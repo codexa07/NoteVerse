@@ -115,11 +115,11 @@
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">Your Suggested Price (₹) *</label>
+                    <label class="form-label">Your Suggested Price (&#8377;) *</label>
                     <asp:TextBox ID="txtSuggestedPrice" runat="server" CssClass="form-control" TextMode="Number" Placeholder="e.g. 79"></asp:TextBox>
                     <span style="font-size: 0.8rem; color: var(--gray-500);">Admin may adjust the final price. You earn 80% of final price.</span>
                     <asp:RequiredFieldValidator ID="rfvPrice" runat="server" ControlToValidate="txtSuggestedPrice" ErrorMessage="Suggested Price is required." CssClass="validation-error" Display="Dynamic"></asp:RequiredFieldValidator>
-                    <asp:RangeValidator ID="rvPrice" runat="server" ControlToValidate="txtSuggestedPrice" MinimumValue="0" MaximumValue="5000" Type="Double" ErrorMessage="Price must be between ₹0 and ₹5,000." CssClass="validation-error" Display="Dynamic"></asp:RangeValidator>
+                    <asp:RangeValidator ID="rvPrice" runat="server" ControlToValidate="txtSuggestedPrice" MinimumValue="0" MaximumValue="5000" Type="Double" ErrorMessage="Price must be between &#8377;0 and &#8377;5,000." CssClass="validation-error" Display="Dynamic"></asp:RangeValidator>
                 </div>
 
                 <asp:Button ID="btnSubmitNote" runat="server" Text="📤 Submit for Admin Review" CssClass="btn btn-primary btn-full btn-lg" OnClick="btnSubmitNote_Click" Style="margin-top: 1rem;" />

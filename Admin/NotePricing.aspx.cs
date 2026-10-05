@@ -15,6 +15,8 @@ namespace NoteVerse.Admin
         protected void Page_Load(object sender, EventArgs e)
         {
             RequireAdmin();
+            if (!IsAdmin)
+                return;
 
             if (!IsPostBack)
             {
@@ -85,7 +87,7 @@ namespace NoteVerse.Admin
             if (finalPrice <= 0)
             {
                 pnlAlert.Visible = true;
-                litMessage.Text = "Please enter a valid final price greater than ₹0.";
+                litMessage.Text = "Please enter a valid final price greater than Rs. 0.";
                 return;
             }
 
@@ -94,7 +96,7 @@ namespace NoteVerse.Admin
             bool success = _noteRepository.ApproveNote(noteId, finalPrice, comment);
             if (success)
             {
-                _activityLogRepository.LogActivity("Note Approved", CurrentUser.UserID, string.Format("Approved note #{0} with price set to ₹{1:0.00}", noteId, finalPrice));
+                _activityLogRepository.LogActivity("Note Approved", CurrentUser.UserID, string.Format("Approved note #{0} with price set to Rs. {1:0.00}", noteId, finalPrice));
                 Response.Redirect("PendingNotes.aspx");
             }
             else

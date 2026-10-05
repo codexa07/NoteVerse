@@ -56,11 +56,11 @@
                 <div style="display: grid; grid-template-columns: 200px 1fr 1fr; gap: 1rem; align-items: end; background: #faf5ff; padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid #e9d5ff;">
                     <div>
                         <label class="form-label" style="font-size: 0.8rem;">SUGGESTED PRICE</label>
-                        <div style="font-size: 1.1rem; font-weight: 700; color: var(--gray-700);">₹<%# Convert.ToDecimal(Eval("SuggestedPrice")).ToString("0") %></div>
+                        <div style="font-size: 1.1rem; font-weight: 700; color: var(--gray-700);">&#8377;<%# Convert.ToDecimal(Eval("SuggestedPrice")).ToString("0") %></div>
                     </div>
 
                     <div>
-                        <label class="form-label" style="font-size: 0.8rem;">SET FINAL PRICE (₹) *</label>
+                        <label class="form-label" style="font-size: 0.8rem;">SET FINAL PRICE (&#8377;) *</label>
                         <asp:HiddenField ID="hfNoteID" runat="server" Value='<%# Eval("NoteID") %>' />
                         <asp:TextBox ID="txtFinalPrice" runat="server" CssClass="form-control" Text='<%# Convert.ToDecimal(Eval("SuggestedPrice")) > 0 ? Convert.ToDecimal(Eval("SuggestedPrice")).ToString("0") : "79" %>' TextMode="Number"></asp:TextBox>
                     </div>

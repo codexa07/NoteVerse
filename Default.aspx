@@ -42,7 +42,7 @@
                 <div class="stat-label">Universities</div>
             </div>
             <div class="stat-item">
-                <div class="stat-number">₹18L+</div>
+                <div class="stat-number">&#8377;18L+</div>
                 <div class="stat-label">Paid to Sellers (80%)</div>
             </div>
         </div>
@@ -95,7 +95,7 @@
                                         <span style="font-size:0.75rem; color:var(--gray-500);">(<%# Eval("TotalReviews") %>)</span>
                                     </div>
                                     <div style="display:flex; align-items:center; gap:10px;">
-                                        <span class="price-tag">₹<%# Convert.ToDecimal(Eval("FinalPrice")).ToString("0") %></span>
+                                        <span class="price-tag">&#8377;<%# Convert.ToDecimal(Eval("FinalPrice")).ToString("0") %></span>
                                         <a href='<%# "NoteDetails.aspx?id=" + Eval("NoteID") %>' class="btn btn-primary btn-sm">View Note</a>
                                     </div>
                                 </div>

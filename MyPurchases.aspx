@@ -22,7 +22,7 @@
                             <div>
                                 <h4 style="font-size: 1.05rem; font-weight: 800; color: var(--dark); margin-bottom: 4px;"><%# Eval("NoteTitle") %></h4>
                                 <div style="font-size: 0.85rem; color: var(--gray-500);">
-                                    Order #<%# Eval("OrderNumber") %> &bull; Purchased on <%# Convert.ToDateTime(Eval("PurchasedAt")).ToString("dd MMM yyyy") %> &bull; <strong>₹<%# Convert.ToDecimal(Eval("Amount")).ToString("0") %></strong>
+                                    Order #<%# Eval("OrderNumber") %> &bull; Purchased on <%# Convert.ToDateTime(Eval("PurchasedAt")).ToString("dd MMM yyyy") %> &bull; <strong>&#8377;<%# Convert.ToDecimal(Eval("Amount")).ToString("0") %></strong>
                                 </div>
                             </div>
                         </div>

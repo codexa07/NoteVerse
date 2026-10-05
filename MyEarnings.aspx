@@ -13,7 +13,7 @@
         <div class="kpi-grid">
             <div class="kpi-card" style="border-top: 4px solid var(--primary);">
                 <div class="kpi-title">TOTAL EARNINGS (80%)</div>
-                <div class="kpi-value" style="color: var(--primary);">₹<asp:Literal ID="litTotalEarnings" runat="server" Text="0.00"></asp:Literal></div>
+                <div class="kpi-value" style="color: var(--primary);">&#8377;<asp:Literal ID="litTotalEarnings" runat="server" Text="0.00"></asp:Literal></div>
             </div>
             <div class="kpi-card">
                 <div class="kpi-title">TOTAL SALES COUNT</div>
@@ -21,11 +21,11 @@
             </div>
             <div class="kpi-card" style="border-top: 4px solid var(--success);">
                 <div class="kpi-title">THIS MONTH EARNINGS</div>
-                <div class="kpi-value" style="color: var(--success);">₹<asp:Literal ID="litThisMonthEarnings" runat="server" Text="0.00"></asp:Literal></div>
+                <div class="kpi-value" style="color: var(--success);">&#8377;<asp:Literal ID="litThisMonthEarnings" runat="server" Text="0.00"></asp:Literal></div>
             </div>
             <div class="kpi-card">
                 <div class="kpi-title">PENDING PAYOUTS</div>
-                <div class="kpi-value" style="color: var(--warning);">₹<asp:Literal ID="litPendingPayouts" runat="server" Text="0.00"></asp:Literal></div>
+                <div class="kpi-value" style="color: var(--warning);">&#8377;<asp:Literal ID="litPendingPayouts" runat="server" Text="0.00"></asp:Literal></div>
             </div>
         </div>
 
@@ -41,27 +41,27 @@
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1rem; text-align: center;">
                 <div style="background: #f8fafc; padding: 1.25rem 0.75rem; border-radius: var(--radius-md); border: 1px solid #e2e8f0;">
                     <div style="font-size: 0.8rem; font-weight: 700; color: var(--gray-500);">Jan 2024</div>
-                    <div style="font-size: 1.25rem; font-weight: 800; color: var(--primary); margin-top: 4px;">₹2,450</div>
+                    <div style="font-size: 1.25rem; font-weight: 800; color: var(--primary); margin-top: 4px;">&#8377;2,450</div>
                 </div>
                 <div style="background: #f8fafc; padding: 1.25rem 0.75rem; border-radius: var(--radius-md); border: 1px solid #e2e8f0;">
                     <div style="font-size: 0.8rem; font-weight: 700; color: var(--gray-500);">Feb 2024</div>
-                    <div style="font-size: 1.25rem; font-weight: 800; color: var(--primary); margin-top: 4px;">₹3,100</div>
+                    <div style="font-size: 1.25rem; font-weight: 800; color: var(--primary); margin-top: 4px;">&#8377;3,100</div>
                 </div>
                 <div style="background: #f8fafc; padding: 1.25rem 0.75rem; border-radius: var(--radius-md); border: 1px solid #e2e8f0;">
                     <div style="font-size: 0.8rem; font-weight: 700; color: var(--gray-500);">Mar 2024</div>
-                    <div style="font-size: 1.25rem; font-weight: 800; color: var(--primary); margin-top: 4px;">₹2,800</div>
+                    <div style="font-size: 1.25rem; font-weight: 800; color: var(--primary); margin-top: 4px;">&#8377;2,800</div>
                 </div>
                 <div style="background: #f8fafc; padding: 1.25rem 0.75rem; border-radius: var(--radius-md); border: 1px solid #e2e8f0;">
                     <div style="font-size: 0.8rem; font-weight: 700; color: var(--gray-500);">Apr 2024</div>
-                    <div style="font-size: 1.25rem; font-weight: 800; color: var(--primary); margin-top: 4px;">₹4,200</div>
+                    <div style="font-size: 1.25rem; font-weight: 800; color: var(--primary); margin-top: 4px;">&#8377;4,200</div>
                 </div>
                 <div style="background: #f8fafc; padding: 1.25rem 0.75rem; border-radius: var(--radius-md); border: 1px solid #e2e8f0;">
                     <div style="font-size: 0.8rem; font-weight: 700; color: var(--gray-500);">May 2024</div>
-                    <div style="font-size: 1.25rem; font-weight: 800; color: var(--primary); margin-top: 4px;">₹3,600</div>
+                    <div style="font-size: 1.25rem; font-weight: 800; color: var(--primary); margin-top: 4px;">&#8377;3,600</div>
                 </div>
                 <div style="background: #f5f3ff; padding: 1.25rem 0.75rem; border-radius: var(--radius-md); border: 1px solid #c084fc;">
                     <div style="font-size: 0.8rem; font-weight: 700; color: var(--primary);">Current Month</div>
-                    <div style="font-size: 1.25rem; font-weight: 800; color: var(--primary); margin-top: 4px;">₹<asp:Literal ID="litCurrentMonthCard" runat="server" Text="0"></asp:Literal></div>
+                    <div style="font-size: 1.25rem; font-weight: 800; color: var(--primary); margin-top: 4px;">&#8377;<asp:Literal ID="litCurrentMonthCard" runat="server" Text="0"></asp:Literal></div>
                 </div>
             </div>
         </div>
@@ -77,12 +77,12 @@
                         <asp:BoundField DataField="NoteTitle" HeaderText="NOTE TITLE" />
                         <asp:TemplateField HeaderText="SALE PRICE">
                             <ItemTemplate>
-                                ₹<%# Convert.ToDecimal(Eval("Amount")).ToString("0.00") %>
+                                &#8377;<%# Convert.ToDecimal(Eval("Amount")).ToString("0.00") %>
                             </ItemTemplate>
                         </asp:TemplateField>
                         <asp:TemplateField HeaderText="YOUR EARNING (80%)">
                             <ItemTemplate>
-                                <strong style="color: var(--success);">₹<%# Convert.ToDecimal(Eval("SellerEarning")).ToString("0.00") %></strong>
+                                <strong style="color: var(--success);">&#8377;<%# Convert.ToDecimal(Eval("SellerEarning")).ToString("0.00") %></strong>
                             </ItemTemplate>
                         </asp:TemplateField>
                         <asp:TemplateField HeaderText="DATE & TIME">

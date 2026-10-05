@@ -10,19 +10,19 @@
     <div class="kpi-grid">
         <div class="kpi-card">
             <div class="kpi-title">TOTAL REVENUE (100%)</div>
-            <div class="kpi-value">₹<asp:Literal ID="litTotalRevenue" runat="server" Text="0.00"></asp:Literal></div>
+            <div class="kpi-value">&#8377;<asp:Literal ID="litTotalRevenue" runat="server" Text="0.00"></asp:Literal></div>
         </div>
         <div class="kpi-card" style="border-top: 4px solid #7e22ce;">
             <div class="kpi-title">PLATFORM EARNINGS (20%)</div>
-            <div class="kpi-value" style="color: #7e22ce;">₹<asp:Literal ID="litPlatformEarnings" runat="server" Text="0.00"></asp:Literal></div>
+            <div class="kpi-value" style="color: #7e22ce;">&#8377;<asp:Literal ID="litPlatformEarnings" runat="server" Text="0.00"></asp:Literal></div>
         </div>
         <div class="kpi-card" style="border-top: 4px solid var(--success);">
             <div class="kpi-title">SELLER PAYOUTS (80%)</div>
-            <div class="kpi-value" style="color: var(--success);">₹<asp:Literal ID="litSellerPayouts" runat="server" Text="0.00"></asp:Literal></div>
+            <div class="kpi-value" style="color: var(--success);">&#8377;<asp:Literal ID="litSellerPayouts" runat="server" Text="0.00"></asp:Literal></div>
         </div>
         <div class="kpi-card">
             <div class="kpi-title">PENDING PAYOUTS</div>
-            <div class="kpi-value" style="color: var(--warning);">₹0.00</div>
+            <div class="kpi-value" style="color: var(--warning);">&#8377;0.00</div>
         </div>
     </div>
 
@@ -45,17 +45,17 @@
                     <asp:BoundField DataField="NoteTitle" HeaderText="NOTE TITLE" />
                     <asp:TemplateField HeaderText="AMOUNT">
                         <ItemTemplate>
-                            ₹<%# Convert.ToDecimal(Eval("Amount")).ToString("0.00") %>
+                            &#8377;<%# Convert.ToDecimal(Eval("Amount")).ToString("0.00") %>
                         </ItemTemplate>
                     </asp:TemplateField>
                     <asp:TemplateField HeaderText="COMMISSION (20%)">
                         <ItemTemplate>
-                            <strong style="color: #7e22ce;">₹<%# Convert.ToDecimal(Eval("CommissionAmount")).ToString("0.00") %></strong>
+                            <strong style="color: #7e22ce;">&#8377;<%# Convert.ToDecimal(Eval("CommissionAmount")).ToString("0.00") %></strong>
                         </ItemTemplate>
                     </asp:TemplateField>
                     <asp:TemplateField HeaderText="SELLER EARNING (80%)">
                         <ItemTemplate>
-                            <strong style="color: var(--success);">₹<%# Convert.ToDecimal(Eval("SellerEarning")).ToString("0.00") %></strong>
+                            <strong style="color: var(--success);">&#8377;<%# Convert.ToDecimal(Eval("SellerEarning")).ToString("0.00") %></strong>
                         </ItemTemplate>
                     </asp:TemplateField>
                     <asp:TemplateField HeaderText="DATE">

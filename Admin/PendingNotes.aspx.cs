@@ -15,6 +15,8 @@ namespace NoteVerse.Admin
         protected void Page_Load(object sender, EventArgs e)
         {
             RequireAdmin();
+            if (!IsAdmin)
+                return;
 
             if (!IsPostBack)
             {
@@ -74,9 +76,9 @@ namespace NoteVerse.Admin
                 bool success = _noteRepository.ApproveNote(noteId, finalPrice, comment);
                 if (success)
                 {
-                    _activityLogRepository.LogActivity("Note Approved", CurrentUser.UserID, string.Format("Approved note #{0} with price set to ₹{1:0.00}", noteId, finalPrice));
+                    _activityLogRepository.LogActivity("Note Approved", CurrentUser.UserID, string.Format("Approved note #{0} with price set to Rs. {1:0.00}", noteId, finalPrice));
                     pnlSuccess.Visible = true;
-                    litSuccess.Text = string.Format("Note #{0} has been approved successfully with selling price ₹{1:0.00}!", noteId, finalPrice);
+                    litSuccess.Text = string.Format("Note #{0} has been approved successfully with selling price Rs. {1:0.00}!", noteId, finalPrice);
                     pnlAlert.Visible = false;
                     BindPendingNotes();
                 }

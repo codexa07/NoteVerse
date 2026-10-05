@@ -13,6 +13,8 @@ namespace NoteVerse
         protected void Page_Load(object sender, EventArgs e)
         {
             RequireLogin();
+            if (!IsLoggedIn)
+                return;
 
             if (!IsPostBack)
             {
@@ -22,6 +24,9 @@ namespace NoteVerse
 
         private void LoadEarnings()
         {
+            if (CurrentUser == null)
+                return;
+
             int sellerId = CurrentUser.UserID;
             var summary = _orderRepository.GetSellerEarningsSummary(sellerId);
 
