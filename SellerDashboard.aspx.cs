@@ -53,5 +53,23 @@ namespace NoteVerse
             gvUploadedNotes.DataSource = notes;
             gvUploadedNotes.DataBind();
         }
+
+        protected void gvUploadedNotes_RowCommand(object sender, System.Web.UI.WebControls.GridViewCommandEventArgs e)
+        {
+            if (e.CommandName == "DeleteNote")
+            {
+                int noteId = Convert.ToInt32(e.CommandArgument);
+                if (CurrentUser != null && noteId > 0)
+                {
+                    bool deleted = _noteRepository.DeleteNote(noteId, CurrentUser.UserID);
+                    if (deleted)
+                    {
+                        pnlSuccess.Visible = true;
+                        litSuccess.Text = "Note deleted successfully.";
+                        LoadSellerData();
+                    }
+                }
+            }
+        }
     }
 }

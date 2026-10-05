@@ -1,0 +1,65 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Site.Master.cs" Inherits="NoteVerse.SiteMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - NoteVerse Student Marketplace</title>
+    <link href="~/Content/css/site.css" rel="stylesheet" type="text/css" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <!-- Header / Navigation Bar -->
+        <header class="navbar">
+            <div class="navbar-container">
+                <a href="<%= ResolveUrl("~/Default.aspx") %>" class="brand-logo">
+                    <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
+                    Note<span>verse</span>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="<%= ResolveUrl("~/Default.aspx") %>" class="nav-link">Home</a></li>
+                    <li><a href="<%= ResolveUrl("~/Explore.aspx") %>" class="nav-link">Explore</a></li>
+                    <li><a href="<%= ResolveUrl("~/UploadNote.aspx") %>" class="nav-link">Sell Notes</a></li>
+                    <asp:PlaceHolder ID="phUserNavMenu" runat="server" Visible="false">
+                        <li><a href="<%= ResolveUrl("~/MyPurchases.aspx") %>" class="nav-link">My Purchases</a></li>
+                        <li><a href="<%= ResolveUrl("~/SellerDashboard.aspx") %>" class="nav-link">Seller Dashboard</a></li>
+                    </asp:PlaceHolder>
+                </ul>
+                <div class="nav-actions">
+                    <asp:PlaceHolder ID="phGuestActions" runat="server">
+                        <a href="<%= ResolveUrl("~/Login.aspx") %>" class="btn btn-outline">Login</a>
+                        <a href="<%= ResolveUrl("~/Register.aspx") %>" class="btn btn-primary">Sign Up</a>
+                    </asp:PlaceHolder>
+                    <asp:PlaceHolder ID="phUserActions" runat="server" Visible="false">
+                        <span style="font-weight: 600; color: var(--gray-700);">Hello, <asp:Literal ID="litUserName" runat="server"></asp:Literal></span>
+                        <asp:LinkButton ID="btnLogout" runat="server" OnClick="btnLogout_Click" CssClass="btn btn-outline btn-sm" CausesValidation="false">Logout</asp:LinkButton>
+                    </asp:PlaceHolder>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Body Content -->
+        <main class="main-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-container">
+                <div>
+                    <strong style="color:#ffffff;">NoteVerse</strong> &copy; <%: DateTime.Now.Year %> - Made with care for Indian students.
+                </div>
+                <div style="display:flex; gap: 1.5rem;">
+                    <a href="#" style="color:var(--gray-300);">Privacy</a>
+                    <a href="#" style="color:var(--gray-300);">Terms</a>
+                    <a href="#" style="color:var(--gray-300);">Contact</a>
+                    <a href="<%= ResolveUrl("~/Admin/Login.aspx") %>" style="color:var(--accent);">Admin Portal</a>
+                </div>
+            </div>
+        </footer>
+    </form>
+</body>
+</html>

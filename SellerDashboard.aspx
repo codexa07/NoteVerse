@@ -52,7 +52,7 @@
             <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--dark); margin-bottom: 1.25rem;">My Uploaded Notes</h3>
 
             <div class="table-responsive">
-                <asp:GridView ID="gvUploadedNotes" runat="server" AutoGenerateColumns="false" CssClass="table" GridLines="None" EmptyDataText="No notes uploaded yet. Click 'Upload New Note' to start selling!">
+                <asp:GridView ID="gvUploadedNotes" runat="server" AutoGenerateColumns="false" CssClass="table" GridLines="None" EmptyDataText="No notes uploaded yet. Click 'Upload New Note' to start selling!" OnRowCommand="gvUploadedNotes_RowCommand">
                     <Columns>
                         <asp:TemplateField HeaderText="NOTE TITLE">
                             <ItemTemplate>
@@ -72,9 +72,9 @@
                                 </span>
                             </ItemTemplate>
                         </asp:TemplateField>
-                        <asp:TemplateField HeaderText="PRICE">
+                        <asp:TemplateField HeaderText="FINAL PRICE">
                             <ItemTemplate>
-                                <%# Convert.ToDecimal(Eval("FinalPrice")) > 0 ? "&#8377;" + Convert.ToDecimal(Eval("FinalPrice")).ToString("0") : "&#8377;" + Convert.ToDecimal(Eval("SuggestedPrice")).ToString("0") + " (Suggested)" %>
+                                <%# Convert.ToDecimal(Eval("FinalPrice")) > 0 ? "&#8377;" + Convert.ToDecimal(Eval("FinalPrice")).ToString("0.00") : "&#8377;" + Convert.ToDecimal(Eval("SuggestedPrice")).ToString("0.00") + " (Pending)" %>
                             </ItemTemplate>
                         </asp:TemplateField>
                         <asp:TemplateField HeaderText="SALES">
@@ -85,6 +85,13 @@
                         <asp:TemplateField HeaderText="EARNINGS (80%)">
                             <ItemTemplate>
                                 <strong>&#8377;<%# (Convert.ToDecimal(Eval("FinalPrice")) * Convert.ToInt32(Eval("TotalSales")) * 0.80m).ToString("0.00") %></strong>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="ACTION">
+                            <ItemTemplate>
+                                <asp:LinkButton ID="btnDelete" runat="server" CommandName="DeleteNote" CommandArgument='<%# Eval("NoteID") %>' OnClientClick="return confirm('Are you sure you want to delete this note?');" CssClass="btn btn-outline btn-sm" Style="color:var(--danger); border-color:#fca5a5;">
+                                    🗑️ Delete
+                                </asp:LinkButton>
                             </ItemTemplate>
                         </asp:TemplateField>
                     </Columns>

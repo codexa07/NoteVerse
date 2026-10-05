@@ -263,6 +263,59 @@ namespace NoteVerse.DAL
             return list;
         }
 
+        public bool DeleteNote(int noteId, int sellerId)
+        {
+            string query = @"
+                DELETE FROM Purchases WHERE NoteID = @NoteID;
+                DELETE FROM Notes WHERE NoteID = @NoteID AND SellerID = @SellerID;";
+
+            using (SqlConnection conn = DbConnection.GetConnection())
+            {
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@NoteID", noteId);
+                    cmd.Parameters.AddWithValue("@SellerID", sellerId);
+                    conn.Open();
+                    return cmd.ExecuteNonQuery() > 0;
+                }
+            }
+        }
+
+        public List<Note> GetAdminNotesByStatus(string status)
+        {
+            List<Note> list = new List<Note>();
+            StringBuilder query = new StringBuilder(@"
+                SELECT n.*, u.FullName as SellerName 
+                FROM Notes n 
+                INNER JOIN Users u ON n.SellerID = u.UserID ");
+
+            if (!string.IsNullOrEmpty(status) && !status.Equals("All", StringComparison.OrdinalIgnoreCase))
+            {
+                query.Append(" WHERE n.Status = @Status ");
+            }
+            query.Append(" ORDER BY n.UploadedAt DESC;");
+
+            using (SqlConnection conn = DbConnection.GetConnection())
+            {
+                using (SqlCommand cmd = new SqlCommand(query.ToString(), conn))
+                {
+                    if (!string.IsNullOrEmpty(status) && !status.Equals("All", StringComparison.OrdinalIgnoreCase))
+                    {
+                        cmd.Parameters.AddWithValue("@Status", status);
+                    }
+                    conn.Open();
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            list.Add(MapNote(reader));
+                        }
+                    }
+                }
+            }
+            return list;
+        }
+
         public NoteStatSummary GetSellerStats(int sellerId)
         {
             NoteStatSummary summary = new NoteStatSummary();

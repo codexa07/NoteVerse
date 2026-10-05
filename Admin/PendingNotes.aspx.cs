@@ -12,6 +12,18 @@ namespace NoteVerse.Admin
         private readonly NoteRepository _noteRepository = new NoteRepository();
         private readonly ActivityLogRepository _activityLogRepository = new ActivityLogRepository();
 
+        private string CurrentFilter
+        {
+            get
+            {
+                return ViewState["CurrentFilter"] != null ? ViewState["CurrentFilter"].ToString() : "Pending";
+            }
+            set
+            {
+                ViewState["CurrentFilter"] = value;
+            }
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             RequireAdmin();
@@ -20,18 +32,35 @@ namespace NoteVerse.Admin
 
             if (!IsPostBack)
             {
-                BindPendingNotes();
+                if (!string.IsNullOrEmpty(Request.QueryString["status"]))
+                {
+                    CurrentFilter = Request.QueryString["status"];
+                }
+                BindNotes();
             }
         }
 
-        private void BindPendingNotes()
+        protected void btnFilterStatus_Click(object sender, EventArgs e)
+        {
+            LinkButton btn = sender as LinkButton;
+            if (btn != null)
+            {
+                CurrentFilter = btn.CommandArgument;
+                BindNotes();
+            }
+        }
+
+        private void BindNotes()
         {
             NoteStatSummary stats = _noteRepository.GetAdminPlatformNoteStats();
             litPendingPill.Text = stats.PendingNotes.ToString();
             litApprovedPill.Text = stats.ApprovedNotes.ToString();
             litRejectedPill.Text = stats.RejectedNotes.ToString();
+            litAllPill.Text = stats.TotalNotes.ToString();
 
-            List<Note> list = _noteRepository.GetPendingNotes();
+            litFilterLabel.Text = CurrentFilter.Equals("All", StringComparison.OrdinalIgnoreCase) ? "All" : CurrentFilter;
+
+            List<Note> list = _noteRepository.GetAdminNotesByStatus(CurrentFilter);
             if (list.Count > 0)
             {
                 rptPendingNotes.Visible = true;
@@ -80,7 +109,7 @@ namespace NoteVerse.Admin
                     pnlSuccess.Visible = true;
                     litSuccess.Text = string.Format("Note #{0} has been approved successfully with selling price Rs. {1:0.00}!", noteId, finalPrice);
                     pnlAlert.Visible = false;
-                    BindPendingNotes();
+                    BindNotes();
                 }
                 else
                 {
@@ -97,7 +126,7 @@ namespace NoteVerse.Admin
                     pnlSuccess.Visible = true;
                     litSuccess.Text = string.Format("Note #{0} has been rejected.", noteId);
                     pnlAlert.Visible = false;
-                    BindPendingNotes();
+                    BindNotes();
                 }
                 else
                 {
