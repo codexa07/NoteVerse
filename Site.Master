@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><%: Page.Title %> - NoteVerse Student Marketplace</title>
-    <link href="~/Content/css/site.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/site.css") %>" rel="stylesheet" type="text/css" />
     <asp:ContentPlaceHolder ID="HeadContent" runat="server">
     </asp:ContentPlaceHolder>
 </head>

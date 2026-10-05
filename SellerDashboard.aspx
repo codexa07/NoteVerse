@@ -16,23 +16,23 @@
             🎉 <asp:Literal ID="litSuccess" runat="server"></asp:Literal>
         </asp:Panel>
 
-        <!-- KPI Cards Grid -->
-        <div class="kpi-grid">
-            <div class="kpi-card">
-                <div class="kpi-title">Total Notes</div>
-                <div class="kpi-value"><asp:Literal ID="litTotalNotes" runat="server" Text="0"></asp:Literal></div>
+        <!-- KPI Cards Grid (4 Equal Statistic Cards in 1 Horizontal Row) -->
+        <div class="kpi-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-bottom: 2.5rem; width: 100%;">
+            <div class="kpi-card" style="background: #ffffff; padding: 1.5rem; border-radius: var(--radius-lg, 16px); border: 1px solid #e2e8f0; box-shadow: var(--shadow-sm, 0 1px 3px rgba(0,0,0,0.08)); display: flex; flex-direction: column; justify-content: center;">
+                <div class="kpi-title" style="font-size: 0.8rem; font-weight: 700; color: var(--gray-500, #64748b); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">Total Notes</div>
+                <div class="kpi-value" style="font-size: 2.25rem; font-weight: 800; color: var(--dark, #0f172a); line-height: 1.1;"><asp:Literal ID="litTotalNotes" runat="server" Text="0"></asp:Literal></div>
             </div>
-            <div class="kpi-card">
-                <div class="kpi-title">Approved</div>
-                <div class="kpi-value" style="color: var(--success);"><asp:Literal ID="litApprovedNotes" runat="server" Text="0"></asp:Literal></div>
+            <div class="kpi-card" style="background: #ffffff; padding: 1.5rem; border-radius: var(--radius-lg, 16px); border: 1px solid #e2e8f0; box-shadow: var(--shadow-sm, 0 1px 3px rgba(0,0,0,0.08)); display: flex; flex-direction: column; justify-content: center;">
+                <div class="kpi-title" style="font-size: 0.8rem; font-weight: 700; color: var(--gray-500, #64748b); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">Approved</div>
+                <div class="kpi-value" style="font-size: 2.25rem; font-weight: 800; color: var(--success, #10b981); line-height: 1.1;"><asp:Literal ID="litApprovedNotes" runat="server" Text="0"></asp:Literal></div>
             </div>
-            <div class="kpi-card">
-                <div class="kpi-title">Pending Review</div>
-                <div class="kpi-value" style="color: var(--warning);"><asp:Literal ID="litPendingNotes" runat="server" Text="0"></asp:Literal></div>
+            <div class="kpi-card" style="background: #ffffff; padding: 1.5rem; border-radius: var(--radius-lg, 16px); border: 1px solid #e2e8f0; box-shadow: var(--shadow-sm, 0 1px 3px rgba(0,0,0,0.08)); display: flex; flex-direction: column; justify-content: center;">
+                <div class="kpi-title" style="font-size: 0.8rem; font-weight: 700; color: var(--gray-500, #64748b); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">Pending Review</div>
+                <div class="kpi-value" style="font-size: 2.25rem; font-weight: 800; color: var(--warning, #f59e0b); line-height: 1.1;"><asp:Literal ID="litPendingNotes" runat="server" Text="0"></asp:Literal></div>
             </div>
-            <div class="kpi-card">
-                <div class="kpi-title">Total Sales</div>
-                <div class="kpi-value" style="color: var(--primary);"><asp:Literal ID="litTotalSales" runat="server" Text="0"></asp:Literal></div>
+            <div class="kpi-card" style="background: #ffffff; padding: 1.5rem; border-radius: var(--radius-lg, 16px); border: 1px solid #e2e8f0; box-shadow: var(--shadow-sm, 0 1px 3px rgba(0,0,0,0.08)); display: flex; flex-direction: column; justify-content: center;">
+                <div class="kpi-title" style="font-size: 0.8rem; font-weight: 700; color: var(--gray-500, #64748b); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">Total Sales</div>
+                <div class="kpi-value" style="font-size: 2.25rem; font-weight: 800; color: var(--primary, #5b21b6); line-height: 1.1;"><asp:Literal ID="litTotalSales" runat="server" Text="0"></asp:Literal></div>
             </div>
         </div>
 
